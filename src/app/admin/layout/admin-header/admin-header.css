@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #1e3a8a;
+  color: white;
+  padding: 1rem 2rem;
+  font-weight: 600;
+}
+
+/* Logo image styling */
+.header-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}

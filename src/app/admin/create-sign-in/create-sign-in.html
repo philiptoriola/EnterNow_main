@@ -1,0 +1,110 @@
+<div class="create-sign-in">
+  <div class="page-header">
+    <div class="header-content">
+      <div>
+        <h2>Create Manual Sign-In</h2>
+        <p>Use this form to create a sign-in record for staff members</p>
+      </div>
+      <button mat-icon-button (click)="onCancel()" class="close-btn" [disabled]="loading">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="signInForm" (ngSubmit)="onSubmit()" class="sign-in-form">
+    <mat-card>
+      <mat-card-content>
+        <!-- Staff ID (prefix ST- + 4 digits) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <span matPrefix>ST-</span>
+          <input
+            matInput
+            formControlName="staffNumber"
+            placeholder="e.g. 2651"
+            maxlength="4"
+            inputmode="numeric"
+            required
+          />
+          <mat-hint>Enter 4 digits only</mat-hint>
+          <mat-error *ngIf="signInForm.get('staffNumber')?.hasError('required')">
+            Please enter last 4 digits of staff ID
+          </mat-error>
+          <mat-error *ngIf="signInForm.get('staffNumber')?.hasError('pattern')">
+            Staff number must be 4 digits
+          </mat-error>
+        </mat-form-field>
+
+        <!-- First Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required />
+          <mat-error *ngIf="signInForm.get('firstName')?.hasError('required')">
+            Please enter first name
+          </mat-error>
+          <mat-error *ngIf="signInForm.get('firstName')?.hasError('invalidName')">
+            Only letters, spaces, and hyphens are allowed
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Last Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" required />
+          <mat-error *ngIf="signInForm.get('lastName')?.hasError('required')">
+            Please enter last name
+          </mat-error>
+          <mat-error *ngIf="signInForm.get('lastName')?.hasError('invalidName')">
+            Only letters, spaces, and hyphens are allowed
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Department -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Department</mat-label>
+          <input matInput formControlName="department" required />
+          <mat-error *ngIf="signInForm.get('department')?.hasError('required')">
+            Please enter department
+          </mat-error>
+          <mat-error *ngIf="signInForm.get('department')?.hasError('invalidName')">
+            Only letters, spaces, and hyphens are allowed
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Date -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="date" required />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="signInForm.get('date')?.hasError('required')">
+            Please provide a date
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Time -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Time</mat-label>
+          <input matInput type="time" formControlName="time" required />
+          <mat-error *ngIf="signInForm.get('time')?.hasError('required')">
+            Please provide time
+          </mat-error>
+        </mat-form-field>
+
+        <!-- (No reason/notes fields: form collects staff id, name, department and time in) -->
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button type="button" (click)="onCancel()" [disabled]="loading">Cancel</button>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="signInForm.invalid || loading"
+        >
+          <mat-icon>how_to_reg</mat-icon>
+          Create Sign-In
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>

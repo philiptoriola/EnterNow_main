@@ -1,0 +1,63 @@
+<div class="staff-overview">
+  <div class="page-header">
+    <h2>Staff Overview</h2>
+    <p>View staff attendance records and lateness statistics</p>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      
+
+      <table mat-table [dataSource]="dataSource" matSort class="full-width">
+        <!-- Staff ID Column -->
+        <ng-container matColumnDef="staffId">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Staff ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.staffId }}</td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+        </ng-container>
+
+        <!-- Department Column -->
+        <ng-container matColumnDef="department">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+          <td mat-cell *matCellDef="let row">{{ row.department }}</td>
+        </ng-container>
+
+        <!-- Sign-in Count Column -->
+        <ng-container matColumnDef="signInCount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Sign-in Count</th>
+          <td mat-cell *matCellDef="let row">{{ row.signInCount }}</td>
+        </ng-container>
+
+        <!-- Lateness Count Column -->
+        <ng-container matColumnDef="latenessCount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Lateness Count</th>
+          <td mat-cell *matCellDef="let row" [class.high-lateness]="row.latenessCount > 3">
+            {{ row.latenessCount }}
+          </td>
+        </ng-container>
+
+        <!-- Deductions Column -->
+        <ng-container matColumnDef="deductions">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Deductions (₦)</th>
+          <td mat-cell *matCellDef="let row" [class.high-deductions]="row.deductions > 3000">
+            {{ row.deductions | currency : 'NGN' : 'symbol-narrow' : '1.0-0' }}
+          </td>
+        </ng-container>
+
+        <!-- Header and Row Definitions -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 25]"
+        aria-label="Select page of staff"
+      ></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

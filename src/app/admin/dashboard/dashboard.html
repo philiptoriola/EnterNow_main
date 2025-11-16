@@ -1,0 +1,68 @@
+<div class="dashboard">
+  <!-- Section 1: Welcome + Filter -->
+  <div class="dashboard-header-content">
+    <div class="welcome-text">
+      <h2>Welcome back Philip</h2>
+      <p>Here is an overview of staff sign in performance</p>
+    </div>
+    <div class="dashboard-actions">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="openCreateSignInModal()"
+        class="action-btn"
+      >
+        <mat-icon>how_to_reg</mat-icon>
+        Create Sign-In
+      </button>
+    </div>
+  </div>
+
+  <!-- Section 2: Stats Cards -->
+  <div class="stats-cards">
+    <div class="card">
+      <h3>Sign Ins</h3>
+      <p class="value">2000</p>
+    </div>
+
+    <div class="card">
+      <h3>Percentage Lateness</h3>
+      <p class="value">5%</p>
+    </div>
+
+    <div class="card">
+      <h3>Early Bird</h3>
+      <p class="value">95%</p>
+    </div>
+
+    <div class="card">
+      <h3>Suspended</h3>
+      <p class="value">18</p>
+    </div>
+  </div>
+
+  <!-- Section 3: Two wide cards -->
+  <div class="data-cards">
+    <div class="data-card">
+      <h3>Top 5 Earliest Staff</h3>
+      <ul>
+        <li>John Doe IT Department</li>
+        <li>Amina Bello HR Department</li>
+        <li>David Obi Finance Department</li>
+        <li>Philip Trump Defense Department</li>
+        <li>Tinubu Bakare Sales Department</li>
+      </ul>
+    </div>
+
+    <div class="data-card">
+      <h3>Top 5 Highest Lateness</h3>
+      <ul>
+        <li>Kemi Ayo Sales Department</li>
+        <li>Michael Ajayi Security Department</li>
+        <li>Bella Thomas Media Department</li>
+        <li>Kayode Michael Tech Department</li>
+        <li>Dayo Khardashian Accounts Department</li>
+      </ul>
+    </div>
+  </div>
+</div>

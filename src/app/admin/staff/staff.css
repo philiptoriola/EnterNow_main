@@ -1,0 +1,63 @@
+.staff-overview {
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.full-width {
+  width: 100%;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-column-staffId {
+  width: 100px;
+}
+
+.mat-column-name {
+  min-width: 150px;
+}
+
+.mat-column-department {
+  min-width: 120px;
+}
+
+.mat-column-signInCount,
+.mat-column-latenessCount {
+  width: 100px;
+  text-align: center;
+}
+
+.mat-column-deductions {
+  width: 120px;
+  text-align: right;
+}
+
+.high-lateness {
+  color: #f44336;
+  font-weight: 500;
+}
+
+.high-deductions {
+  color: #f44336;
+  font-weight: 500;
+}
+
+td.mat-column-deductions {
+  padding-right: 24px;
+}
